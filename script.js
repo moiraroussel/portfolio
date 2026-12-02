@@ -17,7 +17,7 @@ document.querySelectorAll(".galerie").forEach((galerie) => {
         kachel.setAttribute("aria-hidden", "true");
         kachel.style.setProperty("--ausschnitt-prozent", `${prozent}%`);
         const ausschnittBild = originalBilder[index + 1] || erstesBild;
-        kachel.style.backgroundImage = `url("${ausschnittBild.getAttribute("src")}")`;
+        kachel.style.backgroundImage = `url("ausschnittBild.getAttribute("src")}")`;
         kachel.style.backgroundPosition = `${ausschnittPositionen[index]}% 50%`;
         galerie.appendChild(kachel);
         return kachel;
