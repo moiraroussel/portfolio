@@ -1,0 +1,412 @@
+* { box-sizing: border-box; }
+@font-face {
+    font-family: "ChelseaMarket";
+    src: url("Meine schriften/ChelseaMarket-Regular.woff2") format("woff2");
+    font-style: normal;
+    font-weight: 400;
+}
+
+:root {
+    --schriftart: "ChelseaMarket";
+    --schriftfarbe: #f4474f;
+}
+
+html, body {
+    margin: 0;
+    min-height: 100%;
+}
+
+body {
+    overflow-x: hidden;
+    background: #c2f1f2;
+    color: var(--schriftfarbe);
+    font-family: var(--schriftart);
+    margin-bottom: 20px;
+}
+
+.seiten-navigation {
+    position: fixed;
+    z-index: 1000;
+    top: 40px;
+    left: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: min(80%, 1200px);
+    transform: translateX(-50%);
+    padding: 0;
+    background: transparent;
+    font-family: var(--schriftart);
+    font-size: 14px;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+}
+
+.seiten-navigation nav {
+    display: flex;
+    gap: 32px;
+}
+
+.seiten-navigation a {
+    position: relative;
+    display: inline-block;
+    color: var(--schriftfarbe);
+    text-decoration: none;
+}
+
+.seiten-navigation a[aria-current="page"]::after {
+    position: absolute;
+    right: 0;
+    bottom: -5px;
+    left: 0;
+    height: 2px;
+    background: currentColor;
+    border-radius: 50%;
+    content: "";
+    transform: rotate(-1deg);
+}
+
+.seiten-navigation a:hover {
+    opacity: 0.55;
+}
+
+.portrait-seite {
+    min-height: 100vh;
+    min-height: 100svh;
+}
+
+.portrait-bild {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    min-height: 100svh;
+    padding: 96px 24px 24px;
+}
+
+.portrait-bild img {
+    display: block;
+    width: auto;
+    height: auto;
+    max-width: min(100%, 900px);
+    max-height: calc(100svh - 120px);
+    object-fit: contain;
+}
+
+.galerie {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: 16px;
+    --start-column: 1;
+    --column-span: 7;
+}
+
+/* Fester Abstand der ersten Bilder zur oberen Browserkante, auch beim Laden. */
+#paris-galerie {
+    margin-top: 0;
+    padding-top: 100px;
+}
+
+/* Kleiner Abstand zwischen den Paris- und Prepress-Bereichen. */
+.galerie + .galerie {
+    margin-top: 40px;
+}
+
+.galerie img {
+    display: block;
+    position: relative;
+    grid-column: var(--start-column) / span var(--column-span);
+    grid-row: 1;
+    width: 100%;
+    height: auto;
+}
+
+#blickwechsel-galerie #text_blickwechsel {
+    aspect-ratio: 3 / 2;
+    object-fit: cover;
+}
+
+.projekt-meta {
+    position: absolute;
+    z-index: 20;
+    top: 0;
+    left: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    width: max-content;
+    pointer-events: none;
+    color: var(--schriftfarbe);
+    font-family: var(--schriftart);
+    font-size: 14px;
+    line-height: 1.05;
+    transform: translateX(0);
+    transition: transform 320ms cubic-bezier(.22, 1, .36, 1);
+}
+
+.projekt-titel { max-width: 12ch; }
+
+.projekt-meta-links {
+    align-items: flex-end;
+    text-align: right;
+}
+
+.galerie:not(.is-open).is-hovered > .projekt-meta {
+    transform: translateX(var(--meta-hover-x));
+}
+
+.galerie.is-open > .projekt-meta { display: none; }
+
+/* Prepress steht rechts, bis die Galerie geöffnet wird. */
+#prepress-galerie:not(.is-open) img {
+    --start-column: 6;
+}
+
+#london-galerie:not(.is-open) img {
+    --start-column: 6;
+}
+
+#technische-illustration-galerie:not(.is-open) img {
+    --start-column: 6;
+}
+
+#technische-illustration-galerie img:not(#deutschtext) {
+    background-color: #fff;
+}
+
+/* Die Bilder beider Projekte liegen zu Beginn übereinander. */
+#paris-galerie #leporello_oben,
+#prepress-galerie #gerade_box_karten { z-index: 12; }
+#prepress-galerie #karte_box { z-index: 11; }
+#paris-galerie #seite_titel,
+#prepress-galerie #closeup_karte_box { z-index: 10; }
+#paris-galerie #seite_tor,
+#prepress-galerie #karten_gefaechert { z-index: 9; }
+#paris-galerie #seite_umbrella,
+#prepress-galerie #box_karten_oben { z-index: 8; }
+#paris-galerie #seite_text,
+#prepress-galerie #pink_blau { z-index: 7; }
+#paris-galerie #dunkel_titel,
+#prepress-galerie #schaf_violett { z-index: 6; }
+#paris-galerie #dunkel_diamant,
+#prepress-galerie #orange_violett { z-index: 5; }
+#paris-galerie #dunkel_skizze,
+#prepress-galerie #closeup_gefaechert { z-index: 4; }
+#paris-galerie #dunkel_text { z-index: 3; }
+#paris-galerie #closeup_bindung { z-index: 2; }
+#paris-galerie #closeup_skizze { z-index: 1; }
+#paris-galerie #leporello_closeup { z-index: 11; }
+#paris-galerie #seite_titel { z-index: 9; }
+#paris-galerie #seite_tor { z-index: 8; }
+#paris-galerie #seite_umbrella { z-index: 7; }
+#paris-galerie #seite_text { z-index: 6; }
+#paris-galerie #dunkel_titel { z-index: 5; }
+#paris-galerie #dunkel_diamant { z-index: 4; }
+#paris-galerie #dunkel_skizze { z-index: 3; }
+#paris-galerie #dunkel_text { z-index: 2; }
+#paris-galerie #closeup_bindung { z-index: 1; }
+#paris-galerie #closeup_skizze { z-index: 0; }
+/* Der Beschreibungstext läuft in der geöffneten Paris-Bildreihe mit. */
+#paris-galerie .beschreibung {
+    display: flex;
+    align-items: center;
+    position: absolute;
+    top: 100px;
+    left: 0;
+    z-index: 10;
+    width: calc(58.333333% - 6.67px);
+    aspect-ratio: 3 / 2;
+    height: auto;
+    overflow: hidden;
+    padding: 0;
+    color: var(--schriftfarbe);
+    opacity: 0;
+    transition: transform 0.5s ease, opacity 0.25s ease;
+}
+
+#paris-galerie .beschreibung p {
+    width: 100%;
+    margin: 0;
+    font-size: clamp(10px, 1.8vw, 22px);
+    line-height: 1.08;
+    text-align: justify;
+    text-justify: inter-word;
+    hyphens: auto;
+}
+
+#blickwechsel-galerie #zeitung_hand { z-index: 9; }
+#blickwechsel-galerie #drei_zeitungen { z-index: 8; }
+#blickwechsel-galerie #mischung_zeitungsausschnitte { z-index: 7; }
+#blickwechsel-galerie #zoomin_ecke { z-index: 6; }
+#blickwechsel-galerie #doppelseite_eins { z-index: 5; }
+#blickwechsel-galerie #doppelseite_zwei { z-index: 4; }
+#blickwechsel-galerie #doppelseite_drei { z-index: 3; }
+#blickwechsel-galerie #closeup_doppelseite_drei { z-index: 2; }
+#blickwechsel-galerie #titelseite_zeitung { z-index: 1; }
+
+#blickwechsel-galerie > img:not(#text_blickwechsel) {
+    filter: brightness(1.18);
+}
+
+#london-galerie #ganzes_heft { z-index: 13; }
+#london-galerie #zoomin_bindung { z-index: 12; }
+#london-galerie #zoomin_bindung_offen { z-index: 11; }
+#london-galerie #doppelseite_ver_eins { z-index: 10; }
+#london-galerie #doppelseite_ver_zwei { z-index: 9; }
+#london-galerie #doppelseite_ver_drei { z-index: 8; }
+#london-galerie #doppelseite_ver_vier { z-index: 7; }
+#london-galerie #ganzeseiten_doppel_eins { z-index: 6; }
+#london-galerie #ganzeseiten_doppel_zwei { z-index: 5; }
+#london-galerie #plakate_seiten { z-index: 4; }
+#london-galerie #textplakat_hochformat { z-index: 3; }
+#london-galerie #textplakat_querformat { z-index: 2; }
+#london-galerie #plakate_alle { z-index: 1; }
+
+#technische-illustration-galerie #dreammachine_innen_rot { z-index: 13; }
+#technische-illustration-galerie #dreammachine_oben { z-index: 12; }
+#technische-illustration-galerie #dreammachnine_unten { z-index: 11; }
+#technische-illustration-galerie #dreammachine_mischung_Rot { z-index: 10; }
+#technische-illustration-galerie #dreammachine_mischung_rot_schwarz { z-index: 9; }
+#technische-illustration-galerie #dreammaschine_mischung_schwarz1 { z-index: 8; }
+#technische-illustration-galerie #dreammachine_einzelne_teile { z-index: 7; }
+#technische-illustration-galerie #dreammachine_einzelne_teile_oben { z-index: 6; }
+#technische-illustration-galerie #dreammachine_zusammen { z-index: 5; }
+#technische-illustration-galerie #schrift_dreammachine { z-index: 4; }
+#technische-illustration-galerie #rot_schrift_dreammachine { z-index: 3; }
+#technische-illustration-galerie #covers_dreammachine_schrift { z-index: 2; }
+#technische-illustration-galerie #deutschtext { z-index: 1; }
+
+#raum-3d-typo-galerie #raum_typo_pink_oben { z-index: 11; }
+#raum-3d-typo-galerie #raum_typo_pink_seite { z-index: 10; }
+#raum-3d-typo-galerie #raum_typo_pink_geradeoben { z-index: 9; }
+#raum-3d-typo-galerie #raum_typo_weiss_seite { z-index: 8; }
+#raum-3d-typo-galerie #raum_typo_text { z-index: 7; }
+#raum-3d-typo-galerie #raum_typo_weiss_runderschatten { z-index: 6; }
+#raum-3d-typo-galerie #raum_typo_weiss_closeup { z-index: 5; }
+#raum-3d-typo-galerie #raum_typo_weiss_diagonal { z-index: 4; }
+#raum-3d-typo-galerie #raum_typo_weiss_lichtecke { z-index: 3; }
+#raum-3d-typo-galerie #raum_typo_weiss_mehrschichtige_schatten { z-index: 2; }
+#raum-3d-typo-galerie #raum_typo_weiss_innenversion { z-index: 1; }
+
+/* Die Hover-Kacheln zeigen drei mittige Bildausschnitte in verschiedenen Grössen. */
+.galerie > .bildausschnitt {
+    position: absolute;
+    z-index: 11;
+    display: block;
+    pointer-events: none;
+    opacity: 0;
+    background-repeat: no-repeat;
+    background-size: auto 300%;
+    background-position: center;
+    transform-origin: left center;
+    border-radius: 2px;
+    box-shadow: 0 10px 28px rgb(0 0 0 / 14%);
+    transform: translate(0, 0) scaleX(0.84) scaleY(0.98);
+    transition: transform 320ms cubic-bezier(.22, 1, .36, 1), opacity 220ms ease;
+}
+
+.galerie:not(.is-open).is-hovered > .bildausschnitt-1 { transition-delay: 0ms; }
+.galerie:not(.is-open).is-hovered > .bildausschnitt-2 { transition-delay: 45ms; }
+.galerie:not(.is-open).is-hovered > .bildausschnitt-3 { transition-delay: 90ms; }
+
+.galerie:not(.is-open).is-hovered > .bildausschnitt {
+    opacity: 1;
+    transform: translate(var(--fächer-x), var(--fächer-y)) scale(1);
+}
+
+.galerie > .bildausschnitt { --fächer-y: 0%; }
+
+#blickwechsel-galerie > .bildausschnitt { z-index: 8; }
+#london-galerie > .bildausschnitt,
+#technische-illustration-galerie > .bildausschnitt { z-index: 12; }
+#technische-illustration-galerie > .bildausschnitt { background-color: #fff; }
+
+.galerie.is-open > .bildausschnitt { display: none; }
+
+/* Klick öffnet die Bilder als waagerecht scrollbare Folge. */
+.galerie.is-open {
+    display: flex;
+    grid-template-columns: none;
+    align-items: flex-start;
+    gap: 10px;
+    width: 100vw;
+    height: auto;
+    min-height: 0;
+    overflow-x: auto;
+    overflow-y: hidden;
+    scrollbar-width: none;
+    scroll-behavior: auto;
+}
+
+.galerie.is-open::-webkit-scrollbar { display: none; }
+
+.galerie.is-open img {
+    position: static;
+    grid-column: auto;
+    grid-row: auto;
+    flex: 0 0 60%;
+    width: 60%;
+    max-width: none;
+    height: auto;
+    transform: none;
+    margin: 0;
+}
+
+.galerie.is-open > .beschreibung {
+    display: flex;
+    align-items: center;
+    position: static;
+    grid-column: auto;
+    grid-row: auto;
+    flex: 0 0 60%;
+    width: 60%;
+    aspect-ratio: 3 / 2;
+    overflow: hidden;
+    max-width: none;
+    height: auto;
+    min-height: 0;
+    margin: 0;
+    padding: clamp(8px, 2vw, 28px);
+    opacity: 1;
+}
+
+#paris-galerie.is-open > .beschreibung { opacity: 1; }
+
+.galerie.is-open > .beschreibung p {
+    margin: 0;
+    width: 100%;
+    min-width: 0;
+    font-size: clamp(10px, 1.8vw, 22px);
+    line-height: 1.08;
+    text-align: justify;
+    text-justify: inter-word;
+    hyphens: auto;
+}
+
+#prepress-galerie.is-open img {
+    left: auto;
+}
+
+#prepress-galerie.is-open,
+#london-galerie.is-open {
+    flex-direction: row-reverse;
+}
+
+#technische-illustration-galerie.is-open {
+    flex-direction: row-reverse;
+}
+
+.galerie.is-open img:first-child { cursor: default; }
+
+@media (max-width: 600px) {
+    .galerie { column-gap: 8px; }
+    #paris-galerie:not(.is-open) > .beschreibung {
+        width: calc(58.333333% - 3.33px);
+    }
+    .galerie.is-open img,
+    .galerie.is-open > .beschreibung { flex-basis: 60%; width: 60%; }
+    .galerie.is-open > .beschreibung p {
+        font-size: clamp(10px, 1.8vw, 18px);
+    }
+}
