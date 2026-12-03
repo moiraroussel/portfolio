@@ -171,9 +171,7 @@ body {
     --start-column: 6;
 }
 
-#technische-illustration-galerie img:not(#deutschtext) {
-    background-color: #fff;
-}
+#technische-illustration-galerie > img:not(#deutschtext) { background-color: #fff; }
 
 /* Die Bilder beider Projekte liegen zu Beginn übereinander. */
 #paris-galerie #leporello_oben,
