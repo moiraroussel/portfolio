@@ -301,6 +301,18 @@ body {
 #typozine-galerie #typozine_6513 { z-index: 2; }
 #typozine-galerie #typozine_6515 { z-index: 1; }
 
+#blickwechsel-plakat-galerie #blickwechsel_plakat_untitled { z-index: 13; }
+#blickwechsel-plakat-galerie #blickwechsel_plakat_36_jpg { z-index: 12; }
+#blickwechsel-plakat-galerie #blickwechsel_plakat_40_jpg { z-index: 11; }
+#blickwechsel-plakat-galerie #blickwechsel_plakat_36 { z-index: 10; }
+#blickwechsel-plakat-galerie #blickwechsel_plakat_40 { z-index: 9; }
+#blickwechsel-plakat-galerie #blickwechsel_plakat_46 { z-index: 8; }
+#blickwechsel-plakat-galerie #blickwechsel_plakat_52 { z-index: 7; }
+#blickwechsel-plakat-galerie #blickwechsel_plakat_60 { z-index: 6; }
+#blickwechsel-plakat-galerie #blickwechsel_plakat_teil2_24 { z-index: 5; }
+#blickwechsel-plakat-galerie #blickwechsel_plakat_teil2_42 { z-index: 4; }
+#blickwechsel-plakat-galerie #blickwechsel_plakat_teil2_44 { z-index: 3; }
+
 /* Die Hover-Kacheln zeigen drei mittige Bildausschnitte in verschiedenen Grössen. */
 .galerie > .bildausschnitt {
     position: absolute;
