@@ -310,6 +310,7 @@ body {
 #blickwechsel-plakat-galerie #blickwechsel_plakat_untitled {
     z-index: 13;
     aspect-ratio: 3 / 2;
+    height: 38.89vw;
     object-fit: contain;
 }
 #blickwechsel-plakat-galerie #blickwechsel_plakat_36_jpg { z-index: 12; }
@@ -434,6 +435,10 @@ body {
 }
 
 .galerie.is-open img:first-child { cursor: default; }
+
+#blickwechsel-plakat-galerie.is-open #blickwechsel_plakat_untitled {
+    height: 40vw;
+}
 
 @media (max-width: 600px) {
     .galerie { column-gap: 8px; }
