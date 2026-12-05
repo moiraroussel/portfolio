@@ -103,7 +103,8 @@ body {
 }
 
 /* Fester Abstand der ersten Bilder zur oberen Browserkante, auch beim Laden. */
-#paris-galerie {
+#paris-galerie,
+#typozine-galerie {
     margin-top: 0;
     padding-top: 100px;
 }
@@ -168,6 +169,10 @@ body {
 }
 
 #technische-illustration-galerie:not(.is-open) img {
+    --start-column: 6;
+}
+
+#blickwechsel-plakat-galerie:not(.is-open) img {
     --start-column: 6;
 }
 
@@ -408,12 +413,14 @@ body {
     hyphens: auto;
 }
 
-#prepress-galerie.is-open img {
+#prepress-galerie.is-open img,
+#blickwechsel-plakat-galerie.is-open img {
     left: auto;
 }
 
 #prepress-galerie.is-open,
-#london-galerie.is-open {
+#london-galerie.is-open,
+#blickwechsel-plakat-galerie.is-open {
     flex-direction: row-reverse;
 }
 

@@ -10,7 +10,7 @@ document.querySelectorAll(".galerie").forEach((galerie) => {
     // unterschiedliche Details der folgenden Bilder anteasern.
     const ausschnittPositionen = [72, 50, 30];
     const ausschnittAbstand = 10;
-    const faechertNachLinks = ["prepress-galerie", "london-galerie", "technische-illustration-galerie"].includes(galerie.id);
+    const faechertNachLinks = ["prepress-galerie", "london-galerie", "technische-illustration-galerie", "blickwechsel-plakat-galerie"].includes(galerie.id);
     const ausschnitte = ausschnittGroessen.map((prozent, index) => {
         const kachel = document.createElement("div");
         kachel.className = `bildausschnitt bildausschnitt-${index + 1}`;
@@ -51,7 +51,7 @@ document.querySelectorAll(".galerie").forEach((galerie) => {
         if (!meta) return;
         const rahmen = galerie.getBoundingClientRect();
         const bild = erstesBild.getBoundingClientRect();
-        const linksBuendig = ["prepress-galerie", "london-galerie", "technische-illustration-galerie"].includes(galerie.id);
+        const linksBuendig = ["prepress-galerie", "london-galerie", "technische-illustration-galerie", "blickwechsel-plakat-galerie"].includes(galerie.id);
         meta.classList.toggle("projekt-meta-links", linksBuendig);
         const metaAbstand = 10;
         const fanBreite = bild.width * ausschnittGroessen.reduce((summe, prozent) => summe + prozent, 0) / 100
@@ -241,7 +241,7 @@ document.querySelectorAll(".galerie").forEach((galerie) => {
 
         event.preventDefault();
         const delta = Math.abs(event.deltaX) > Math.abs(event.deltaY) ? event.deltaX : event.deltaY;
-        if (["prepress-galerie", "london-galerie", "technische-illustration-galerie"].includes(galerie.id)) {
+        if (["prepress-galerie", "london-galerie", "technische-illustration-galerie", "blickwechsel-plakat-galerie"].includes(galerie.id)) {
             // row-reverse startet rechts bei 0. Beim ersten Scroll nach rechts
             // wechseln wir nahtlos auf die identische Bildkopie links davon.
             if (galerie.scrollLeft >= 0 && delta > 0) {
