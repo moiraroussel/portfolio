@@ -287,6 +287,20 @@ body {
 #raum-3d-typo-galerie #raum_typo_weiss_mehrschichtige_schatten { z-index: 2; }
 #raum-3d-typo-galerie #raum_typo_weiss_innenversion { z-index: 1; }
 
+#typozine-galerie #typozine_6456 { z-index: 13; }
+#typozine-galerie #typozine_6465 { z-index: 12; }
+#typozine-galerie #typozine_6473 { z-index: 11; }
+#typozine-galerie #typozine_6478 { z-index: 10; }
+#typozine-galerie #typozine_6480 { z-index: 9; }
+#typozine-galerie #typozine_6485 { z-index: 8; }
+#typozine-galerie #typozine_6486 { z-index: 7; }
+#typozine-galerie #typozine_6495 { z-index: 6; }
+#typozine-galerie #typozine_6501 { z-index: 5; }
+#typozine-galerie #typozine_6508 { z-index: 4; }
+#typozine-galerie #typozine_6510 { z-index: 3; }
+#typozine-galerie #typozine_6513 { z-index: 2; }
+#typozine-galerie #typozine_6515 { z-index: 1; }
+
 /* Die Hover-Kacheln zeigen drei mittige Bildausschnitte in verschiedenen Grössen. */
 .galerie > .bildausschnitt {
     position: absolute;
