@@ -192,7 +192,7 @@ document.querySelectorAll(".galerie").forEach((galerie) => {
     erstesBild.addEventListener("click", () => {
         if (galerie.classList.contains("is-open")) return;
 
-        const bilder = [...galerie.querySelectorAll(":scope > img, :scope > .beschreibung")];
+        const bilder = [...galerie.querySelectorAll(":scope > img, :scope > video, :scope > .beschreibung")];
         const startPositionen = bilder.map((bild) => bild.getBoundingClientRect());
 
         galerie.classList.add("is-open");
@@ -262,7 +262,7 @@ document.querySelectorAll(".galerie").forEach((galerie) => {
         if (!galerie.classList.contains("is-open")) return;
 
         const bilder = [...galerie.querySelectorAll(
-            ":scope > img:not([aria-hidden='true']), :scope > .beschreibung:not([aria-hidden='true'])"
+            ":scope > img:not([aria-hidden='true']), :scope > video:not([aria-hidden='true']), :scope > .beschreibung:not([aria-hidden='true'])"
         )];
         const startPositionen = bilder.map((bild) => bild.getBoundingClientRect());
         galerie.classList.remove("is-open");

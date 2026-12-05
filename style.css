@@ -122,6 +122,22 @@ body {
     height: auto;
 }
 
+#blickwechsel-plakat-galerie > video {
+    display: block;
+    position: relative;
+    z-index: 14;
+    grid-column: 7 / span 6;
+    grid-row: 1;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 3 / 2;
+    object-fit: contain;
+}
+
+#blickwechsel-plakat-galerie:not(.is-open) {
+    column-gap: 10px;
+}
+
 #blickwechsel-galerie #text_blickwechsel {
     aspect-ratio: 3 / 2;
     object-fit: cover;
@@ -173,6 +189,10 @@ body {
 
 #blickwechsel-plakat-galerie:not(.is-open) img {
     --start-column: 6;
+}
+
+#blickwechsel-plakat-galerie:not(.is-open) .blickwechsel-plakat-cover {
+    grid-column: 1 / span 6;
 }
 
 #technische-illustration-galerie > img:not(#deutschtext) { background-color: #fff; }
@@ -308,9 +328,8 @@ body {
 #typozine-galerie #typozine_6501 { filter: brightness(1.2); }
 
 #blickwechsel-plakat-galerie .blickwechsel-plakat-cover {
-    z-index: 13;
+    z-index: 15;
     aspect-ratio: 3 / 2;
-    height: 38.89vw;
     object-fit: contain;
 }
 #blickwechsel-plakat-galerie #blickwechsel_plakat_36_jpg { z-index: 12; }
@@ -387,6 +406,20 @@ body {
     margin: 0;
 }
 
+.galerie.is-open > video {
+    position: static;
+    grid-column: auto;
+    grid-row: auto;
+    flex: 0 0 60%;
+    width: 60%;
+    max-width: none;
+    height: auto;
+    aspect-ratio: 3 / 2;
+    object-fit: contain;
+    transform: none;
+    margin: 0;
+}
+
 .galerie.is-open > .beschreibung {
     display: flex;
     align-items: center;
@@ -445,6 +478,7 @@ body {
         width: calc(58.333333% - 3.33px);
     }
     .galerie.is-open img,
+    .galerie.is-open > video,
     .galerie.is-open > .beschreibung { flex-basis: 60%; width: 60%; }
     .galerie.is-open > .beschreibung p {
         font-size: clamp(10px, 1.8vw, 18px);
