@@ -103,8 +103,7 @@ body {
 }
 
 /* Fester Abstand der ersten Bilder zur oberen Browserkante, auch beim Laden. */
-#paris-galerie,
-#typozine-galerie {
+#paris-galerie {
     margin-top: 0;
     padding-top: 100px;
 }
