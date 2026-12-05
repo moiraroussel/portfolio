@@ -195,6 +195,12 @@ body {
     grid-column: 1 / span 6;
 }
 
+#blickwechsel-plakat-galerie:not(.is-open) .blickwechsel-plakat-cover,
+#blickwechsel-plakat-galerie:not(.is-open) > video {
+    height: calc((100vw - 10px) / 3);
+    object-fit: contain;
+}
+
 #technische-illustration-galerie > img:not(#deutschtext) { background-color: #fff; }
 
 /* Die Bilder beider Projekte liegen zu Beginn übereinander. */
