@@ -486,16 +486,17 @@ body {
 #blickwechsel-plakat-galerie.is-open .blickwechsel-plakat-cover {
     flex: 0 0 60%;
     width: 60%;
-    height: min(40vw, 70vh);
-    object-fit: contain;
 }
 
 #blickwechsel-plakat-galerie.is-open > video {
     flex: 0 0 60%;
     width: 60%;
-    height: min(40vw, 70vh);
     max-width: none;
-    max-height: 70vh;
+}
+
+#blickwechsel-plakat-galerie.is-open > img,
+#blickwechsel-plakat-galerie.is-open > video {
+    height: min(90vh, 70vw);
     object-fit: contain;
 }
 
