@@ -307,7 +307,11 @@ body {
 #typozine-galerie #typozine_6495 { filter: brightness(1.3); }
 #typozine-galerie #typozine_6501 { filter: brightness(1.2); }
 
-#blickwechsel-plakat-galerie #blickwechsel_plakat_untitled { z-index: 13; }
+#blickwechsel-plakat-galerie #blickwechsel_plakat_untitled {
+    z-index: 13;
+    aspect-ratio: 3 / 2;
+    object-fit: contain;
+}
 #blickwechsel-plakat-galerie #blickwechsel_plakat_36_jpg { z-index: 12; }
 #blickwechsel-plakat-galerie #blickwechsel_plakat_40_jpg { z-index: 11; }
 #blickwechsel-plakat-galerie #blickwechsel_plakat_36 { z-index: 10; }
