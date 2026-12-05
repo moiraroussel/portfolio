@@ -307,7 +307,7 @@ body {
 #typozine-galerie #typozine_6495 { filter: brightness(1.3); }
 #typozine-galerie #typozine_6501 { filter: brightness(1.2); }
 
-#blickwechsel-plakat-galerie #blickwechsel_plakat_untitled {
+#blickwechsel-plakat-galerie .blickwechsel-plakat-cover {
     z-index: 13;
     aspect-ratio: 3 / 2;
     height: 38.89vw;
@@ -435,7 +435,7 @@ body {
 
 .galerie.is-open img:first-child { cursor: default; }
 
-#blickwechsel-plakat-galerie.is-open #blickwechsel_plakat_untitled {
+#blickwechsel-plakat-galerie.is-open .blickwechsel-plakat-cover {
     height: 40vw;
 }
 
