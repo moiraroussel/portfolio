@@ -416,10 +416,11 @@ body {
     position: static;
     grid-column: auto;
     grid-row: auto;
-    flex: 0 0 60%;
-    width: 60%;
+    flex: 0 0 40%;
+    width: 40%;
     max-width: none;
-    height: auto;
+    height: min(26.667vw, 60vh);
+    max-height: 60vh;
     aspect-ratio: 3 / 2;
     object-fit: contain;
     transform: none;
@@ -486,6 +487,7 @@ body {
     .galerie.is-open img,
     .galerie.is-open > video,
     .galerie.is-open > .beschreibung { flex-basis: 60%; width: 60%; }
+    .galerie.is-open > video { flex-basis: 40%; width: 40%; }
     .galerie.is-open > .beschreibung p {
         font-size: clamp(10px, 1.8vw, 18px);
     }
