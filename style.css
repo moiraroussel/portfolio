@@ -78,10 +78,10 @@ body {
 .portrait-bild {
     display: flex;
     align-items: center;
-    justify-content: center;
+    justify-content: flex-start;
     min-height: 100vh;
     min-height: 100svh;
-    padding: 96px 24px 24px;
+    padding: 96px 24px 24px 0;
 }
 
 .portrait-bild img {
