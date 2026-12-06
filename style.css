@@ -142,23 +142,7 @@ body {
     height: auto;
 }
 
-#blickwechsel-plakat-galerie > video {
-    display: block;
-    position: relative;
-    z-index: 14;
-    grid-column: 7 / span 6;
-    grid-row: 1;
-    width: 100%;
-    height: auto;
-    aspect-ratio: 3 / 2;
-    object-fit: contain;
-}
-
-#blickwechsel-plakat-galerie:not(.is-open) {
-    column-gap: 10px;
-}
-
-#blickwechsel-galerie #text_blickwechsel {
+#blickwechsel-plakat-galerie #text_blickwechsel {
     aspect-ratio: 2483 / 1466;
     object-fit: contain;
 }
@@ -209,16 +193,6 @@ body {
 
 #blickwechsel-plakat-galerie:not(.is-open) img {
     --start-column: 6;
-}
-
-#blickwechsel-plakat-galerie:not(.is-open) .blickwechsel-plakat-cover {
-    grid-column: 1 / span 6;
-}
-
-#blickwechsel-plakat-galerie:not(.is-open) .blickwechsel-plakat-cover,
-#blickwechsel-plakat-galerie:not(.is-open) > video {
-    height: calc((100vw - 10px) / 3);
-    object-fit: contain;
 }
 
 #technische-illustration-galerie > img:not(#deutschtext) { background-color: #fff; }
@@ -351,20 +325,14 @@ body {
 #typozine-galerie #typozine_6513 { z-index: 2; }
 #typozine-galerie #typozine_6515 { z-index: 1; }
 
-#blickwechsel-plakat-galerie .blickwechsel-plakat-cover {
-    z-index: 15;
-    aspect-ratio: 3 / 2;
-    object-fit: contain;
-}
-#blickwechsel-plakat-galerie #blickwechsel_plakat_36_jpg { z-index: 12; }
-#blickwechsel-plakat-galerie #blickwechsel_plakat_36 { z-index: 11; }
-#blickwechsel-plakat-galerie #blickwechsel_plakat_40 { z-index: 10; }
-#blickwechsel-plakat-galerie #blickwechsel_plakat_46 { z-index: 9; }
-#blickwechsel-plakat-galerie #blickwechsel_plakat_52 { z-index: 8; }
-#blickwechsel-plakat-galerie #blickwechsel_plakat_60 { z-index: 7; }
-#blickwechsel-plakat-galerie #blickwechsel_plakat_teil2_24 { z-index: 6; }
-#blickwechsel-plakat-galerie #blickwechsel_plakat_teil2_42 { z-index: 5; }
-#blickwechsel-plakat-galerie #blickwechsel_plakat_teil2_44 { z-index: 4; }
+#blickwechsel-plakat-galerie #blickwechsel_plakat_altermann_1 { z-index: 12; }
+#blickwechsel-plakat-galerie #blickwechsel_plakat_altermann_2 { z-index: 11; }
+#blickwechsel-plakat-galerie #blickwechsel_plakat_altermann_3 { z-index: 10; }
+#blickwechsel-plakat-galerie #blickwechsel_plakat_collagen_1 { z-index: 9; }
+#blickwechsel-plakat-galerie #blickwechsel_plakat_collagen_2 { z-index: 8; }
+#blickwechsel-plakat-galerie #blickwechsel_plakat_collagen_3 { z-index: 7; }
+#blickwechsel-plakat-galerie #blickwechsel_plakat_collagen_4 { z-index: 6; }
+#blickwechsel-plakat-galerie #text_blickwechsel { z-index: 1; }
 
 /* Die Hover-Kacheln zeigen drei mittige Bildausschnitte in verschiedenen Grössen. */
 .galerie > .bildausschnitt {
@@ -482,35 +450,16 @@ body {
 }
 
 #prepress-galerie.is-open,
-#london-galerie.is-open {
+#london-galerie.is-open,
+#blickwechsel-plakat-galerie.is-open {
     flex-direction: row-reverse;
 }
-
-#blickwechsel-plakat-galerie.is-open { flex-direction: row; }
 
 #technische-illustration-galerie.is-open {
     flex-direction: row-reverse;
 }
 
 .galerie.is-open img:first-child { cursor: default; }
-
-#blickwechsel-plakat-galerie.is-open .blickwechsel-plakat-cover {
-    flex: 0 0 60%;
-    width: 60%;
-}
-
-#blickwechsel-plakat-galerie.is-open > video {
-    flex: 0 0 60%;
-    width: 60%;
-    max-width: none;
-}
-
-#blickwechsel-plakat-galerie.is-open > img,
-#blickwechsel-plakat-galerie.is-open > video {
-    height: min(90vh, 70vw);
-    max-height: none;
-    object-fit: contain;
-}
 
 @media (max-width: 600px) {
     .galerie { column-gap: 8px; }
@@ -520,7 +469,6 @@ body {
     .galerie.is-open img,
     .galerie.is-open > video,
     .galerie.is-open > .beschreibung { flex-basis: 60%; width: 60%; }
-    #blickwechsel-plakat-galerie.is-open > video { flex-basis: 60%; width: 60%; }
     .galerie.is-open > .beschreibung p {
         font-size: clamp(10px, 1.8vw, 18px);
     }

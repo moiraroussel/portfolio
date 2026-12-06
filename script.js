@@ -1,8 +1,6 @@
 document.querySelectorAll(".galerie").forEach((galerie) => {
     const originalBilder = [...galerie.querySelectorAll(":scope > img")];
-    const erstesBild = galerie.id === "blickwechsel-plakat-galerie"
-        ? galerie.querySelector(".blickwechsel-plakat-cover")
-        : originalBilder[0];
+    const erstesBild = originalBilder[0];
     let loopBreite = 0;
 
     // Die Hover-Kacheln nehmen vergrösserte Ausschnitte aus den drei
@@ -243,7 +241,7 @@ document.querySelectorAll(".galerie").forEach((galerie) => {
 
         event.preventDefault();
         const delta = Math.abs(event.deltaX) > Math.abs(event.deltaY) ? event.deltaX : event.deltaY;
-        if (["prepress-galerie", "london-galerie", "technische-illustration-galerie"].includes(galerie.id)) {
+        if (["prepress-galerie", "london-galerie", "technische-illustration-galerie", "blickwechsel-plakat-galerie"].includes(galerie.id)) {
             // row-reverse startet rechts bei 0. Beim ersten Scroll nach rechts
             // wechseln wir nahtlos auf die identische Bildkopie links davon.
             if (galerie.scrollLeft >= 0 && delta > 0) {
