@@ -93,6 +93,14 @@ body {
     object-fit: contain;
 }
 
+/* PNG so breit wie die Galerie-Bilder: 7 von 12 Spalten inkl. 16px-Spaltenabstand */
+.portrait-bild img.about-text {
+    width: calc((100% - 176px) / 12 * 7 + 96px);
+    max-width: none;
+    max-height: none;
+    height: auto;
+}
+
 .galerie {
     position: relative;
     display: grid;
