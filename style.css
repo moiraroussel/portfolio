@@ -157,8 +157,8 @@ body {
 }
 
 #blickwechsel-galerie #text_blickwechsel {
-    aspect-ratio: 3 / 2;
-    object-fit: cover;
+    aspect-ratio: 2483 / 1466;
+    object-fit: contain;
 }
 
 .projekt-meta {
