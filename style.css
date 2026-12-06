@@ -325,13 +325,22 @@ body {
 #typozine-galerie #typozine_6513 { z-index: 2; }
 #typozine-galerie #typozine_6515 { z-index: 1; }
 
-#blickwechsel-plakat-galerie #blickwechsel_plakat_altermann_1 { z-index: 12; }
-#blickwechsel-plakat-galerie #blickwechsel_plakat_altermann_2 { z-index: 11; }
-#blickwechsel-plakat-galerie #blickwechsel_plakat_altermann_3 { z-index: 10; }
-#blickwechsel-plakat-galerie #blickwechsel_plakat_collagen_1 { z-index: 9; }
-#blickwechsel-plakat-galerie #blickwechsel_plakat_collagen_2 { z-index: 8; }
-#blickwechsel-plakat-galerie #blickwechsel_plakat_collagen_3 { z-index: 7; }
-#blickwechsel-plakat-galerie #blickwechsel_plakat_collagen_4 { z-index: 6; }
+#blickwechsel-plakat-galerie #blickwechsel_plakat_altermann_3 { z-index: 21; }
+#blickwechsel-plakat-galerie #blickwechsel_plakat_altermann_1 { z-index: 20; }
+#blickwechsel-plakat-galerie #blickwechsel_plakat_altermann_2 { z-index: 19; }
+#blickwechsel-plakat-galerie #blickwechsel_plakat_collagen_1 { z-index: 18; }
+#blickwechsel-plakat-galerie #blickwechsel_plakat_collagen_2 { z-index: 17; }
+#blickwechsel-plakat-galerie #blickwechsel_plakat_collagen_3 { z-index: 16; }
+#blickwechsel-plakat-galerie #blickwechsel_plakat_collagen_4 { z-index: 15; }
+#blickwechsel-plakat-galerie #blickwechsel_plakat_36_jpg { z-index: 14; }
+#blickwechsel-plakat-galerie #blickwechsel_plakat_36 { z-index: 13; }
+#blickwechsel-plakat-galerie #blickwechsel_plakat_40 { z-index: 12; }
+#blickwechsel-plakat-galerie #blickwechsel_plakat_46 { z-index: 11; }
+#blickwechsel-plakat-galerie #blickwechsel_plakat_52 { z-index: 10; }
+#blickwechsel-plakat-galerie #blickwechsel_plakat_60 { z-index: 9; }
+#blickwechsel-plakat-galerie #blickwechsel_plakat_teil2_24 { z-index: 8; }
+#blickwechsel-plakat-galerie #blickwechsel_plakat_teil2_42 { z-index: 7; }
+#blickwechsel-plakat-galerie #blickwechsel_plakat_teil2_44 { z-index: 6; }
 #blickwechsel-plakat-galerie #text_blickwechsel { z-index: 1; }
 
 /* Die Hover-Kacheln zeigen drei mittige Bildausschnitte in verschiedenen Grössen. */
