@@ -101,6 +101,15 @@ body {
     height: auto;
 }
 
+/* JPEG gleich hoch wie das PNG (PNG-Verhältnis 1586/2483 auf dessen gerenderte Breite) */
+.portrait-bild img.about-bild {
+    height: calc(((100% - 176px) / 12 * 7 + 96px) * 1586 / 2483);
+    width: auto;
+    max-width: none;
+    max-height: none;
+    object-fit: contain;
+}
+
 .galerie {
     position: relative;
     display: grid;
